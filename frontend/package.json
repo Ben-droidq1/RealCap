@@ -1,0 +1,22 @@
+{
+  "name": "realcap-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RealCap - how much of each Solana sector's market cap is backed by real pool liquidity.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3"
+  }
+}
