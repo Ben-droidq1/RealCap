@@ -18,12 +18,12 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173/dashboard>. The app renders from `frontend/src/data/snapshot.js`; every figure is a clearly labelled synthetic sample so the interface could be built before the pipeline.
+Open <http://localhost:5173/>. The app renders from `frontend/src/data/snapshot.js`; every figure is a clearly labelled synthetic sample so the interface could be built before the pipeline.
 
 ## Status
 
-- **Frontend — step 2 done.** Routed dark dashboard: derived stat cards, sector backing chart, selected-sector token list, exit test, template weekly note, copy-as-X, PNG share card, token check, loading/empty/error states, responsive down to 360 px.
-- **Next — steps 3–4.** Sector detail table/trend/no-pool list, landing page, full method page, final polish. `/token` is already functional.
+- **Frontend — paper theme + landing done.** Routed cream/blue/gold interface with the original halftone landing hero, derived stat cards, sector backing chart, selected-sector token list, exit test, template weekly note, copy-as-X, PNG share card, token check, loading/empty/error states, responsive down to 360 px.
+- **Next — step 3.** Sector detail table/trend/no-pool list. `/token` is already functional.
 - **Backend — not started.** See [`backend/README.md`](backend/README.md) for the intended pipeline and the known API constraints.
 - **Data — sample.** `is_placeholder: true` shows the header pill, footer caveat and share-card tag. They disappear when the pipeline writes a real snapshot.
 

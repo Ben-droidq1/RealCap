@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#161B22" />
-  <g fill="#3DDCC0">
-    <circle cx="10" cy="10" r="2.2" /><circle cx="16" cy="10" r="2.2" /><circle cx="22" cy="10" r="2.2" />
-    <circle cx="10" cy="16" r="2.2" /><circle cx="16" cy="16" r="2.2" /><circle cx="22" cy="16" r="2.2" />
-    <circle cx="10" cy="22" r="2.2" /><circle cx="16" cy="22" r="2.2" /><circle cx="22" cy="22" r="2.2" />
+  <rect width="32" height="32" rx="7" fill="#1B2AD6" />
+  <g fill="#F6D26B">
+    <circle cx="9" cy="11" r="1.5" /><circle cx="14" cy="11" r="1.5" /><circle cx="19" cy="11" r="1.5" /><circle cx="24" cy="11" r="1.5" />
+    <circle cx="9" cy="16" r="1.5" /><circle cx="14" cy="16" r="1.5" /><circle cx="19" cy="16" r="1.5" /><circle cx="24" cy="16" r="1.5" />
+    <circle cx="9" cy="21" r="1.5" /><circle cx="14" cy="21" r="1.5" /><circle cx="19" cy="21" r="1.5" /><circle cx="24" cy="21" r="1.5" />
   </g>
 </svg>

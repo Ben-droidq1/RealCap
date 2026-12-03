@@ -39,11 +39,11 @@ Node 20+ is required. There are no runtime keys or environment variables.
 
 | Route | State |
 | --- | --- |
-| `/` | **Complete.** Halftone hero, headline, subheadline, CTAs to `/dashboard` and `/method`, compact sector chart preview. |
+| `/` | **Complete.** Gold halftone hero, pixel headline, CTAs to `/dashboard` and `/method`, overlapping four-stat strip, "the gap" line and compact sector chart preview. |
 | `/dashboard` | **Complete.** Header, sample pill, three derived stat cards, sector backing chart, selected-sector token list, exit test, weekly note, token check, footer, loading/empty/error states. |
 | `/token?address=…` | **Working.** Deep, thin, very-thin and "no liquidity found" outcomes. Reached from the dashboard token input or a sample chip. |
 | `/sector/:id` | Resolves the sector and shows its four key numbers. The token table, four-week trend and no-pool list are **step 3**. |
-| `/method` | Placeholder for **step 4**. |
+| `/method` | **Complete.** Plain-language definitions for the question, sellable size, confidence, backed-by-liquidity, the universe and caveats. |
 
 Dashboard interactions:
 
@@ -203,11 +203,11 @@ src/
     shareCard.js       canvas PNG export
     clipboard.js       clipboard with a textarea fallback
   pages/
-    Landing.jsx        halftone hero + chart preview
+    Landing.jsx        paper hero + stats + the gap + chart preview
     Dashboard.jsx      step 2 screen
     TokenPage.jsx      token check result
     SectorDetail.jsx   step 3 (currently four numbers + preview)
-    Method.jsx         step 4 placeholder
+    Method.jsx         method definitions
     NotFound.jsx
   components/
     AppHeader, Layout, SiteFooter, SamplePill
@@ -222,12 +222,13 @@ src/
 
 ## Design notes
 
-- Dark data-first theme: background `#0E1116`, cards `#161B22`, border `#232A33`, text `#E6EAF0`, muted `#9AA4B2`, track `#2A323D`, accent teal `#3DDCC0`, 14 px card radius, Inter.
-- The dashboard background reuses the landing-page halftone architecture art (`src/assets/halftone-tower.jpg`), fixed behind a dark scrim so the headline keeps a 7:1+ contrast ratio and only the artwork's texture and tower silhouette show through.
+- Paper theme from the original landing: cream `#F4ECDA`, cards `#FDFAF1`, border `#E3D8C1`, ink `#14205A`, muted `#5A6182`, royal blue `#1B2AD6`, gold `#F6D26B`, 16 px card radius.
+- The body carries a faint blue dot grid; the landing hero is a gold card with the halftone temple art, a pixel `Silkscreen` headline and an overlapping four-stat strip. Inter carries all data and body copy.
+- The dashboard keeps the same paper palette and a very faint halftone tower backdrop (`src/assets/halftone-tower.jpg`), so the artwork never competes with the numbers.
 - Every change shows an arrow **and** a signed number, so color is never the only signal.
 - Cards wrap on tablet and go single-column on phone. The page body never scrolls horizontally.
 - Focus-visible outlines, a skip link, labelled inputs and descriptive row labels are in place.
-- The only external request is the Google Fonts stylesheet for Inter. All data is local.
+- The only external requests are the Google Fonts stylesheets for Inter and Silkscreen. All data is local.
 
 ---
 
@@ -236,7 +237,7 @@ src/
 - **Step 1 — done.** Vite + React Router setup, dummy data, API boundary, loading/error/empty states.
 - **Step 2 — done.** `/dashboard` complete.
 - **Step 3 — pending.** Sector detail token table, four-week trend line, no-liquidity list. `/token` is already functional.
-- **Step 4 — in progress.** Landing page done; full method page and final polish pending. Copy-as-X and the PNG share card already work.
+- **Step 4 — mostly done.** Landing page and full method page are complete; final polish pending. Copy-as-X and the PNG share card already work.
 
 ---
 
