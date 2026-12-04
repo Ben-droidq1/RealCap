@@ -376,38 +376,63 @@ select {
 /* ------------------------------- landing ------------------------------- */
 
 .landing {
-  padding-top: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 0 12px;
 }
 
-.hero-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 470px;
-  padding: 46px 48px;
-  border: 1px solid rgba(27, 42, 214, 0.18);
-  border-radius: 20px;
+.landing-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background-color: var(--gold);
   background-image: url('./assets/hero-temple.jpg');
   background-repeat: no-repeat;
-  background-position: right center;
   background-size: cover;
-  box-shadow: var(--shadow-card);
+  background-position: center top;
+  pointer-events: none;
 }
 
-.hero-card::before {
+.landing-art::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       90deg,
-      rgba(246, 210, 107, 0.99) 0%,
-      rgba(246, 210, 107, 0.95) 32%,
-      rgba(246, 210, 107, 0.55) 57%,
-      rgba(246, 210, 107, 0) 79%
+      rgba(246, 210, 107, 0.98) 0%,
+      rgba(246, 210, 107, 0.95) 34%,
+      rgba(246, 210, 107, 0.62) 54%,
+      rgba(246, 210, 107, 0.18) 70%,
+      rgba(246, 210, 107, 0) 82%
     ),
-    linear-gradient(180deg, rgba(246, 210, 107, 0.16), rgba(246, 210, 107, 0) 55%);
-  pointer-events: none;
+    linear-gradient(
+      180deg,
+      rgba(246, 210, 107, 0.12) 0%,
+      rgba(244, 236, 218, 0.42) 42%,
+      rgba(244, 236, 218, 0.88) 60%,
+      var(--bg) 78%
+    );
+}
+
+.landing-hero {
+  position: relative;
+  z-index: 1;
+  padding: 72px 24px 58px;
+}
+
+.landing-hero-inner {
+  max-width: 1192px;
+  margin: 0 auto;
+}
+
+.landing-body {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 12px;
 }
 
 .hero-copy {
@@ -479,7 +504,7 @@ select {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   width: min(100%, 1020px);
-  margin: -54px 0 0;
+  margin: -34px 0 0;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1551,7 +1576,7 @@ select {
 }
 
 /* ------------------------------ art backdrop --------------------------- */
-/* A faint halftone tower behind the dashboard; the landing uses the hero card. */
+/* The halftone tower runs behind the whole dashboard, fading into cream. */
 
 .art-background {
   position: fixed;
@@ -1559,33 +1584,34 @@ select {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: var(--bg);
 }
 
 .art-background::before {
   content: '';
   position: absolute;
-  inset: -8% -6% auto -6%;
-  height: 112%;
+  inset: -6% -4% auto -4%;
+  height: 108%;
   background-image: url('./assets/halftone-tower.jpg');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: 50% 0%;
-  opacity: 0.17;
-  filter: saturate(0.85) contrast(0.92);
+  opacity: 0.6;
+  filter: saturate(1.05) contrast(0.95);
   transform: scaleX(-1);
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgba(0, 0, 0, 0.85) 28%,
-    rgba(0, 0, 0, 0.25) 52%,
-    transparent 70%
+    rgba(0, 0, 0, 0.95) 38%,
+    rgba(0, 0, 0, 0.45) 66%,
+    transparent 88%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    rgba(0, 0, 0, 0.85) 28%,
-    rgba(0, 0, 0, 0.25) 52%,
-    transparent 70%
+    rgba(0, 0, 0, 0.95) 38%,
+    rgba(0, 0, 0, 0.45) 66%,
+    transparent 88%
   );
 }
 
@@ -1594,18 +1620,20 @@ select {
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(circle at 8% 4%, rgba(246, 210, 107, 0.32), transparent 38%),
     linear-gradient(
       180deg,
-      rgba(244, 236, 218, 0.5) 0%,
-      rgba(244, 236, 218, 0.78) 36%,
-      rgba(244, 236, 218, 0.94) 58%,
-      var(--bg) 74%
+      rgba(244, 236, 218, 0.08) 0%,
+      rgba(244, 236, 218, 0.38) 30%,
+      rgba(244, 236, 218, 0.78) 55%,
+      rgba(244, 236, 218, 0.95) 74%,
+      var(--bg) 90%
     ),
     linear-gradient(
       90deg,
-      rgba(244, 236, 218, 0.55) 0%,
-      rgba(244, 236, 218, 0.15) 45%,
-      rgba(244, 236, 218, 0.45) 100%
+      rgba(244, 236, 218, 0.68) 0%,
+      rgba(244, 236, 218, 0.12) 46%,
+      rgba(244, 236, 218, 0.32) 100%
     );
 }
 
@@ -1628,30 +1656,30 @@ select {
 }
 
 @media (max-width: 900px) {
-  .landing {
-    padding-top: 24px;
+  .landing-hero {
+    padding: 44px 24px 52px;
   }
 
-  .hero-card {
-    min-height: 0;
-    padding: 34px 26px;
-    background-position: 78% center;
+  .landing-art {
+    background-position: 66% top;
   }
 
-  .hero-card::before {
+  .landing-art::after {
     background:
       linear-gradient(
         180deg,
-        rgba(246, 210, 107, 0.98) 0%,
-        rgba(246, 210, 107, 0.95) 64%,
-        rgba(246, 210, 107, 0.84) 100%
+        rgba(246, 210, 107, 0.82) 0%,
+        rgba(246, 210, 107, 0.86) 30%,
+        rgba(244, 236, 218, 0.9) 55%,
+        rgba(244, 236, 218, 0.97) 72%,
+        var(--bg) 86%
       ),
-      linear-gradient(90deg, rgba(246, 210, 107, 0.5), rgba(246, 210, 107, 0.1));
+      linear-gradient(90deg, rgba(246, 210, 107, 0.35), rgba(246, 210, 107, 0.25));
   }
 
   .hero-stats {
     width: 100%;
-    margin-top: -30px;
+    margin-top: -24px;
   }
 }
 
@@ -1758,8 +1786,12 @@ select {
     flex: 1 1 auto;
   }
 
-  .hero-card {
-    padding: 28px 20px;
+  .landing-hero {
+    padding: 36px 16px 44px;
+  }
+
+  .landing-body {
+    padding: 0 16px 8px;
   }
 
   .hero-stat {

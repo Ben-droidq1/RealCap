@@ -223,8 +223,9 @@ src/
 ## Design notes
 
 - Paper theme from the original landing: cream `#F4ECDA`, cards `#FDFAF1`, border `#E3D8C1`, ink `#14205A`, muted `#5A6182`, royal blue `#1B2AD6`, gold `#F6D26B`, 16 px card radius.
-- The body carries a faint blue dot grid; the landing hero is a gold card with the halftone temple art, a pixel `Silkscreen` headline and an overlapping four-stat strip. Inter carries all data and body copy.
-- The dashboard keeps the same paper palette and a very faint halftone tower backdrop (`src/assets/halftone-tower.jpg`), so the artwork never competes with the numbers.
+- The body carries a faint blue dot grid. The landing uses the halftone temple art as a full-bleed background from under the navbar to the end of the page, with a gold-to-cream scrim so the hero copy stays readable while the temple stays visible on the right.
+- The dashboard uses the halftone tower as a fixed full-viewport background, fading into cream behind the data cards for a premium, quiet data-room feel.
+- Inter carries all data and body copy; `Silkscreen` is reserved for the landing headline.
 - Every change shows an arrow **and** a signed number, so color is never the only signal.
 - Cards wrap on tablet and go single-column on phone. The page body never scrolls horizontally.
 - Focus-visible outlines, a skip link, labelled inputs and descriptive row labels are in place.
